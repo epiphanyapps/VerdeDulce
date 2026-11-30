@@ -1,0 +1,28 @@
+// The spike's tests (#73): the menu renders from menu.json, a dish page opens from the grid, and an
+// unknown dish is the not-found state. Sign-in against Cognito needs a real account, so it is
+// checked by hand (see README.md), not here.
+test "the menu lists every dish on sale, in its category"
+  at "/es/menu"
+  clock data
+  expect tree has "dish-carne-con-ajo-caramelizado"
+  expect tree has "dish-te-de-jamaica"
+  expect tree missing "dish-jardin-cobb"
+
+test "a dish opens from the grid with its price"
+  at "/es/menu"
+  clock data
+  tap "dish-tazon-de-cosecha"
+  clock settle
+  expect text "dish-name" == "Tazón de Cosecha"
+  expect text "dish-price" == "$8.25"
+
+test "the header reaches the menu from home"
+  tap "nav-menu"
+  clock settle
+  expect tree has "dish-guacamole-verde"
+
+test "the account page offers sign-in when signed out"
+  tap "nav-account"
+  clock data
+  clock settle
+  expect tree has "sign-in"

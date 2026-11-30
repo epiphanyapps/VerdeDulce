@@ -1,0 +1,11 @@
+{
+  "name": "verde-dulce",
+  "private": true,
+  "scripts": {
+    "build": "bun exact.mjs web-build --out dist && sh tools/spike-callback.sh dist",
+    "start": "bun exact.mjs serve dist"
+  },
+  "dependencies": {
+    "@exact/oauth": "file:.exact/checkout/packages/oauth"
+  }
+}
