@@ -1,0 +1,12 @@
+{
+  "note": "Matched pages: the same URL on each build. `comparable` is false until the Exact page carries the same UI as the Next page (header, footer, fonts, brand, cart button...). Results for a non-comparable page are a baseline, not a verdict. Flip it as the epic's UI issues land; the final comparison is #87's.",
+  "sites": {
+    "next": { "dir": "web/out", "build": "cd web && pnpm install --frozen-lockfile && pnpm build" },
+    "exact": { "dir": "exact/dist", "build": "cd exact && bun run build" }
+  },
+  "pages": [
+    { "id": "menu", "path": "/es/menu/", "comparable": false, "missing": "Exact spike: no header/footer/brand/fonts, no cart buttons, no nutrition bullets" },
+    { "id": "dish-photo", "path": "/es/menu/carne-con-ajo-caramelizado/", "comparable": false, "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list" },
+    { "id": "dish-no-photo", "path": "/es/menu/guacamole-verde/", "comparable": false, "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list" }
+  ]
+}
