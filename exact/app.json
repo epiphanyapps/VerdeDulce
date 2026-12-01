@@ -1,0 +1,22 @@
+{
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "Verde Dulce",
+  "short_name": "Verde Dulce",
+  "id": "com.verdedulce.app",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.verdedulce.app",
+    "name": "Verde Dulce",
+    "origin": "https://www.verdedulce.com"
+  },
+  "host": {
+    "web": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0"
+    }
+  },
+  "lang": "es"
+}

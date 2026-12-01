@@ -1,0 +1,153 @@
+// Verde Dulce on Exact: the go/no-go spike (issue #73).
+//
+// What this proves, and only this: our menu renders as pages made at build (the grid and one
+// page per dish, listed by `dishPages()`), and a person signs in against the existing Cognito
+// user pool through @exact/oauth. Spanish only. Everything else on the live site is out of scope.
+//
+// The menu is app.ts's (copied from web/src/content/menu.json at build), fixed when the site is
+// built, so its pages render ahead (`render=build`) and a static host serves them whole.
+// The sign-in page is the reader's own, so it renders in the browser (`render=client`).
+use OAuthSession, OAuthResult from "@exact/oauth"
+
+routes nav
+  home "/" render=build
+    menu "/es/menu" render=build
+      dish "/es/menu/:slug" render=build pages=dishPages()
+    account "/es/spike-account" render=client
+  notfound render=build
+
+shape Dish
+  slug: string
+  category: string
+  name: string
+  description: string
+  priceCents: number
+  photo: string
+  calories: number
+  protein: number
+  fat: number
+  carbs: number
+  estimated: bool
+
+shape Category
+  id: string
+  name: string
+
+shape Me
+  email: string
+
+style Wrap
+  display="flex" flex-direction="column" gap=16 padding=16 max-width="64rem" margin-left="auto" margin-right="auto"
+
+fn money(cents: number): string = formatNumber(cents / 100, "currency", "USD")
+fn dishOf(ds: Dish[], slug: string): Dish[] = ds.filter(d => d.slug == slug)
+fn nameOf(ds: Dish[], slug: string): string = match first(ds.filter(d => d.slug == slug)) { case some(d) => d.name, case none => "" }
+
+component App
+  resource menu = loadMenu() as shape Dish[] else empty()
+  resource categories = loadCategories() as shape Category[] else empty()
+  // Asked only on the account page: preparing a sign-in draws randomness, which a page made at build must not.
+  resource session = session(top(nav).name == "account") as shape OAuthSession
+  resource me = me(session.signedIn) as shape Me else empty(email="")
+  mutation signedIn as shape OAuthResult refreshes session, me
+  mutation signedOut as shape OAuthResult refreshes session, me
+  derive problem = match signedIn { case some(r) => (r.error != "" ? r.error : session.error), case none => session.error }
+
+  action follow(url: string)
+    nav = go(nav, url)
+  action signIn
+    send signedIn = signIn()
+  action signOut
+    send signedOut = signOut()
+
+  view
+    view navigationKey=`${top(nav).id}` navigate=follow testId="app" width="100%" height="100%"
+      head description="Comida saludable en Ecuador: tazones, ensaladas y bebidas."
+      for e in stack(nav) key=e.id
+        if e.id == top(nav).id
+          column navigationKey=`${e.id}` navigationScroll=`page-${e.name}` position="absolute" inset=0
+            display="flex" flex-direction="column"
+            header appearance="none"
+              nav aria-label="Principal"
+                row gap=16 padding=16 align-items="center" flex-wrap="wrap"
+                  link href=path("home") testId="nav-home"
+                    text "Verde Dulce" font-weight=700
+                  link href=path("menu") testId="nav-menu"
+                    text "Menú"
+                  link href=path("account") testId="nav-account"
+                    text "Cuenta"
+            scroll document id=`page-${e.name}` flex=1 min-height=0
+              main class=Wrap
+                if e.name == "home"
+                  head title="Verde Dulce"
+                  text "Verde Dulce" role="heading" aria-level=1
+                  text "Comida saludable y deliciosa."
+                  link href=path("menu") testId="home-menu"
+                    text "Ver el menú"
+                if e.name == "menu"
+                  head title="Menú · Verde Dulce" canonical=path("menu")
+                  text "Menú" role="heading" aria-level=1
+                  for c in categories key=c.id
+                    if menu.filter(d => d.category == c.id).length > 0
+                      section aria-labelledby=`cat-${c.id}`
+                        text c.name role="heading" aria-level=2 id=`cat-${c.id}`
+                        view display="grid" grid-template-columns="repeat(auto-fill, minmax(14rem, 1fr))" gap=16 margin-top=8
+                          for d in menu.filter(x => x.category == c.id) key=d.slug
+                            link href=path("dish", d.slug) testId=`dish-${d.slug}`
+                              column gap=8
+                                DishPhoto(dish=d)
+                                text d.name font-weight=600
+                                text money(d.priceCents)
+                if e.name == "dish"
+                  if nameOf(menu, e.params.slug) == ""
+                    head title="No encontrado" status=404
+                    text "Este plato no existe." role="heading" aria-level=1
+                  else
+                    for d in dishOf(menu, e.params.slug) key=d.slug
+                      head title=`${d.name} · Verde Dulce` description=d.description canonical=path("dish", d.slug) image=(d.photo == "" ? "" : `/assets/menu/${d.photo}`)
+                      text d.name role="heading" aria-level=1 testId="dish-name"
+                      DishPhoto(dish=d)
+                      text money(d.priceCents) testId="dish-price"
+                      text d.description
+                      dl
+                        dt
+                          text "Calorías"
+                        dd
+                          text `${d.estimated ? "≈ " : ""}${d.calories}`
+                        dt
+                          text "Proteína"
+                        dd
+                          text `${d.protein} g`
+                        dt
+                          text "Grasa"
+                        dd
+                          text `${d.fat} g`
+                        dt
+                          text "Carbohidratos"
+                        dd
+                          text `${d.carbs} g`
+                if e.name == "account"
+                  head title="Cuenta (spike) · Verde Dulce"
+                  text "Cuenta" role="heading" aria-level=1
+                  if session.signedIn
+                    text `Sesión iniciada como ${me.email}` testId="signed-in"
+                    button press=signOut testId="sign-out"
+                      text "Cerrar sesión"
+                  else
+                    button press=signIn testId="sign-in"
+                      text "Iniciar sesión"
+                  if problem != ""
+                    text problem testId="problem"
+                if e.name == "notfound"
+                  head title="No encontrado" status=404
+                  text "Página no encontrada." role="heading" aria-level=1
+
+component DishPhoto
+  props
+    dish: Dish
+  view
+    if dish.photo != ""
+      image `assets/menu/${dish.photo}` alt=dish.name width="100%" aspect-ratio="4 / 3" object-fit="cover" border-radius=12
+    else
+      view aspect-ratio="4 / 3" border-radius=12 background-color="light-dark(#e8eddc, #2a3324)" display="flex" align-items="center" justify-content="center" padding=16 role="img" aria-label=dish.name
+        text dish.name text-align="center" aria-hidden=true

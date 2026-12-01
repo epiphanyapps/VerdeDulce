@@ -1,0 +1,3797 @@
+{
+  "meta": {
+    "date": "2026-11-30T23:50:38.984Z",
+    "label": "baseline: spike #73, UI not at parity",
+    "gitCommit": "91a27ba",
+    "gitDirty": false,
+    "exactCommit": "1d43eaf8",
+    "lighthouse": "lighthouse@12.8.2",
+    "chrome": "Google Chrome for Testing 159.0.8154.6",
+    "machine": "Apple M1 Max, 10 cores, 64 GB, darwin 25.2.0",
+    "node": "v24.17.0",
+    "runs": 5,
+    "serving": "bench/serve.mjs: brotli q11 / gzip 9, no-cache, Amplify-style paths"
+  },
+  "results": [
+    {
+      "page": "menu",
+      "path": "/es/menu/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no cart buttons, no nutrition bullets",
+      "site": "next",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 88730,
+        "textChars": 2346,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 751,
+        "lcpMs": 2573,
+        "tbtMs": 23,
+        "cls": 0,
+        "speedIndexMs": 751,
+        "domElements": 319,
+        "byType": {
+          "total": {
+            "requests": 25,
+            "bytes": 1679821
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "script": {
+            "requests": 9,
+            "bytes": 121576
+          },
+          "font": {
+            "requests": 6,
+            "bytes": 83483
+          },
+          "other": {
+            "requests": 6,
+            "bytes": 68038
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 11531
+          },
+          "stylesheet": {
+            "requests": 1,
+            "bytes": 7251
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 76,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 895,
+          "lcpMs": 7417,
+          "tbtMs": 19,
+          "cls": 0,
+          "speedIndexMs": 895,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 25,
+              "bytes": 1679821
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 9,
+              "bytes": 121576
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68038
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 76,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 751,
+          "lcpMs": 7652,
+          "tbtMs": 43,
+          "cls": 0,
+          "speedIndexMs": 751,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 25,
+              "bytes": 1679821
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 9,
+              "bytes": 121576
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68038
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 751,
+          "lcpMs": 2568,
+          "tbtMs": 21,
+          "cls": 0,
+          "speedIndexMs": 751,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 25,
+              "bytes": 1679821
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 9,
+              "bytes": 121576
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68038
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 751,
+          "lcpMs": 2572,
+          "tbtMs": 23,
+          "cls": 0,
+          "speedIndexMs": 751,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 25,
+              "bytes": 1679821
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 9,
+              "bytes": 121576
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68038
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 751,
+          "lcpMs": 2573,
+          "tbtMs": 23,
+          "cls": 0,
+          "speedIndexMs": 751,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 25,
+              "bytes": 1679821
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 9,
+              "bytes": 121576
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68038
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "menu",
+      "path": "/es/menu/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no cart buttons, no nutrition bullets",
+      "site": "exact",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 36304,
+        "textChars": 348,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 607,
+        "lcpMs": 752,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 607,
+        "domElements": 68,
+        "byType": {
+          "total": {
+            "requests": 4,
+            "bytes": 1395339
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 7049
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 609,
+          "lcpMs": 755,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 609,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 752,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 606,
+          "lcpMs": 751,
+          "tbtMs": 54,
+          "cls": 0,
+          "speedIndexMs": 606,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 26,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 76,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 8101,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "menu",
+      "path": "/es/menu/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no cart buttons, no nutrition bullets",
+      "site": "next",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 88730,
+        "textChars": 2346,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 202,
+        "lcpMs": 548,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 202,
+        "domElements": 319,
+        "byType": {
+          "total": {
+            "requests": 41,
+            "bytes": 1935663
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "script": {
+            "requests": 16,
+            "bytes": 294455
+          },
+          "other": {
+            "requests": 14,
+            "bytes": 126909
+          },
+          "font": {
+            "requests": 6,
+            "bytes": 83483
+          },
+          "stylesheet": {
+            "requests": 2,
+            "bytes": 31343
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 11531
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 282,
+          "lcpMs": 1170,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 333,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1935663
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 16,
+              "bytes": 294455
+            },
+            "other": {
+              "requests": 14,
+              "bytes": 126909
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 202,
+          "lcpMs": 545,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 202,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1935663
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 16,
+              "bytes": 294455
+            },
+            "other": {
+              "requests": 14,
+              "bytes": 126909
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 202,
+          "lcpMs": 548,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 202,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1935663
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 16,
+              "bytes": 294455
+            },
+            "other": {
+              "requests": 14,
+              "bytes": 126909
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 202,
+          "lcpMs": 547,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 202,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1935663
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 16,
+              "bytes": 294455
+            },
+            "other": {
+              "requests": 14,
+              "bytes": 126909
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 202,
+          "lcpMs": 549,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 202,
+          "domElements": 319,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1935663
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 16,
+              "bytes": 294455
+            },
+            "other": {
+              "requests": 14,
+              "bytes": 126909
+            },
+            "font": {
+              "requests": 6,
+              "bytes": 83483
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 11531
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "menu",
+      "path": "/es/menu/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no cart buttons, no nutrition bullets",
+      "site": "exact",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 36304,
+        "textChars": 348,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 168,
+        "lcpMs": 201,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 168,
+        "domElements": 68,
+        "byType": {
+          "total": {
+            "requests": 4,
+            "bytes": 1395339
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 7049
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 168,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 168,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 168,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 168,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 168,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 168,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 167,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 167,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 169,
+          "lcpMs": 202,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 169,
+          "domElements": 68,
+          "byType": {
+            "total": {
+              "requests": 4,
+              "bytes": 1395339
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 7049
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-photo",
+      "path": "/es/menu/carne-con-ajo-caramelizado/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "next",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 58709,
+        "textChars": 1185,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 95,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 1352,
+        "lcpMs": 2874,
+        "tbtMs": 23,
+        "cls": 0,
+        "speedIndexMs": 1352,
+        "domElements": 168,
+        "byType": {
+          "total": {
+            "requests": 28,
+            "bytes": 1749700
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "font": {
+            "requests": 8,
+            "bytes": 153447
+          },
+          "script": {
+            "requests": 10,
+            "bytes": 121994
+          },
+          "other": {
+            "requests": 6,
+            "bytes": 68565
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 10501
+          },
+          "stylesheet": {
+            "requests": 1,
+            "bytes": 7251
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1054,
+          "lcpMs": 2652,
+          "tbtMs": 24,
+          "cls": 0,
+          "speedIndexMs": 1054,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 28,
+              "bytes": 1749700
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1353,
+          "lcpMs": 3099,
+          "tbtMs": 23,
+          "cls": 0,
+          "speedIndexMs": 1353,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 28,
+              "bytes": 1749700
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1353,
+          "lcpMs": 2873,
+          "tbtMs": 22,
+          "cls": 0,
+          "speedIndexMs": 1353,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 28,
+              "bytes": 1749700
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1352,
+          "lcpMs": 2874,
+          "tbtMs": 23,
+          "cls": 0,
+          "speedIndexMs": 1352,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 28,
+              "bytes": 1749700
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1352,
+          "lcpMs": 8327,
+          "tbtMs": 28,
+          "cls": 0,
+          "speedIndexMs": 1352,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 28,
+              "bytes": 1749700
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-photo",
+      "path": "/es/menu/carne-con-ajo-caramelizado/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "exact",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 33248,
+        "textChars": 265,
+        "imgTags": 1
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 607,
+        "lcpMs": 751,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 607,
+        "domElements": 36,
+        "byType": {
+          "total": {
+            "requests": 3,
+            "bytes": 717821
+          },
+          "image": {
+            "requests": 1,
+            "bytes": 710726
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 6747
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 5,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 606,
+          "lcpMs": 751,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 606,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 610,
+          "lcpMs": 751,
+          "tbtMs": 55,
+          "cls": 0,
+          "speedIndexMs": 610,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-photo",
+      "path": "/es/menu/carne-con-ajo-caramelizado/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "next",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 58709,
+        "textChars": 1185,
+        "imgTags": 2
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 362,
+        "lcpMs": 731,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 362,
+        "domElements": 168,
+        "byType": {
+          "total": {
+            "requests": 41,
+            "bytes": 1981774
+          },
+          "image": {
+            "requests": 2,
+            "bytes": 1387942
+          },
+          "script": {
+            "requests": 17,
+            "bytes": 294873
+          },
+          "font": {
+            "requests": 8,
+            "bytes": 153447
+          },
+          "other": {
+            "requests": 11,
+            "bytes": 103668
+          },
+          "stylesheet": {
+            "requests": 2,
+            "bytes": 31343
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 10501
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 362,
+          "lcpMs": 772,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 362,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1981774
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 11,
+              "bytes": 103668
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 363,
+          "lcpMs": 1423,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 363,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1981774
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 11,
+              "bytes": 103668
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 281,
+          "lcpMs": 566,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 281,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1981774
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 11,
+              "bytes": 103668
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 363,
+          "lcpMs": 731,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 363,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1981774
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 11,
+              "bytes": 103668
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 362,
+          "lcpMs": 626,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 362,
+          "domElements": 168,
+          "byType": {
+            "total": {
+              "requests": 41,
+              "bytes": 1981774
+            },
+            "image": {
+              "requests": 2,
+              "bytes": 1387942
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 11,
+              "bytes": 103668
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10501
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-photo",
+      "path": "/es/menu/carne-con-ajo-caramelizado/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "exact",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 33248,
+        "textChars": 265,
+        "imgTags": 1
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 166,
+        "lcpMs": 201,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 166,
+        "domElements": 36,
+        "byType": {
+          "total": {
+            "requests": 3,
+            "bytes": 717821
+          },
+          "image": {
+            "requests": 1,
+            "bytes": 710726
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 6747
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 202,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 167,
+          "lcpMs": 801,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 167,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 167,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 167,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 36,
+          "byType": {
+            "total": {
+              "requests": 3,
+              "bytes": 717821
+            },
+            "image": {
+              "requests": 1,
+              "bytes": 710726
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6747
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-no-photo",
+      "path": "/es/menu/guacamole-verde/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "next",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 63623,
+        "textChars": 1454,
+        "imgTags": 0
+      },
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 1352,
+        "lcpMs": 2641,
+        "tbtMs": 42,
+        "cls": 0,
+        "speedIndexMs": 1352,
+        "domElements": 197,
+        "byType": {
+          "total": {
+            "requests": 26,
+            "bytes": 361834
+          },
+          "font": {
+            "requests": 8,
+            "bytes": 153447
+          },
+          "script": {
+            "requests": 10,
+            "bytes": 121994
+          },
+          "other": {
+            "requests": 6,
+            "bytes": 68565
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 10577
+          },
+          "stylesheet": {
+            "requests": 1,
+            "bytes": 7251
+          },
+          "image": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1051,
+          "lcpMs": 2499,
+          "tbtMs": 47,
+          "cls": 0,
+          "speedIndexMs": 1051,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 26,
+              "bytes": 361834
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 92,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1352,
+          "lcpMs": 3403,
+          "tbtMs": 41,
+          "cls": 0,
+          "speedIndexMs": 1352,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 26,
+              "bytes": 361834
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1051,
+          "lcpMs": 2494,
+          "tbtMs": 42,
+          "cls": 0,
+          "speedIndexMs": 1051,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 26,
+              "bytes": 361834
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1352,
+          "lcpMs": 2641,
+          "tbtMs": 39,
+          "cls": 0,
+          "speedIndexMs": 1352,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 26,
+              "bytes": 361834
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 1352,
+          "lcpMs": 2650,
+          "tbtMs": 47,
+          "cls": 0,
+          "speedIndexMs": 1352,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 26,
+              "bytes": 361834
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "script": {
+              "requests": 10,
+              "bytes": 121994
+            },
+            "other": {
+              "requests": 6,
+              "bytes": 68565
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "stylesheet": {
+              "requests": 1,
+              "bytes": 7251
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-no-photo",
+      "path": "/es/menu/guacamole-verde/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "exact",
+      "form": "mobile",
+      "content": {
+        "htmlBytes": 32992,
+        "textChars": 305,
+        "imgTags": 0
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 607,
+        "lcpMs": 751,
+        "tbtMs": 20,
+        "cls": 0,
+        "speedIndexMs": 607,
+        "domElements": 37,
+        "byType": {
+          "total": {
+            "requests": 2,
+            "bytes": 7006
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 6658
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "image": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 623,
+          "lcpMs": 783,
+          "tbtMs": 20,
+          "cls": 0,
+          "speedIndexMs": 623,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 620,
+          "lcpMs": 751,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 620,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 62,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 751,
+          "tbtMs": 38,
+          "cls": 0,
+          "speedIndexMs": 607,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-no-photo",
+      "path": "/es/menu/guacamole-verde/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "next",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 63623,
+        "textChars": 1454,
+        "imgTags": 0
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 282,
+        "lcpMs": 546,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 282,
+        "domElements": 197,
+        "byType": {
+          "total": {
+            "requests": 40,
+            "bytes": 601903
+          },
+          "script": {
+            "requests": 17,
+            "bytes": 294873
+          },
+          "font": {
+            "requests": 8,
+            "bytes": 153447
+          },
+          "other": {
+            "requests": 12,
+            "bytes": 111663
+          },
+          "stylesheet": {
+            "requests": 2,
+            "bytes": 31343
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 10577
+          },
+          "image": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 282,
+          "lcpMs": 547,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 282,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 40,
+              "bytes": 601903
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 12,
+              "bytes": 111663
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 281,
+          "lcpMs": 546,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 281,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 40,
+              "bytes": 601903
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 12,
+              "bytes": 111663
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 282,
+          "lcpMs": 546,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 282,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 40,
+              "bytes": 601903
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 12,
+              "bytes": 111663
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 282,
+          "lcpMs": 546,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 282,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 40,
+              "bytes": 601903
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 12,
+              "bytes": 111663
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 282,
+          "lcpMs": 546,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 282,
+          "domElements": 197,
+          "byType": {
+            "total": {
+              "requests": 40,
+              "bytes": 601903
+            },
+            "script": {
+              "requests": 17,
+              "bytes": 294873
+            },
+            "font": {
+              "requests": 8,
+              "bytes": 153447
+            },
+            "other": {
+              "requests": 12,
+              "bytes": 111663
+            },
+            "stylesheet": {
+              "requests": 2,
+              "bytes": 31343
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 10577
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "page": "dish-no-photo",
+      "path": "/es/menu/guacamole-verde/",
+      "comparable": false,
+      "missing": "Exact spike: no header/footer/brand/fonts, no add-to-cart, plain nutrition list",
+      "site": "exact",
+      "form": "desktop",
+      "content": {
+        "htmlBytes": 32992,
+        "textChars": 305,
+        "imgTags": 0
+      },
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 166,
+        "lcpMs": 201,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 166,
+        "domElements": 37,
+        "byType": {
+          "total": {
+            "requests": 2,
+            "bytes": 7006
+          },
+          "document": {
+            "requests": 1,
+            "bytes": 6658
+          },
+          "other": {
+            "requests": 1,
+            "bytes": 348
+          },
+          "stylesheet": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "image": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "media": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "font": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "script": {
+            "requests": 0,
+            "bytes": 0
+          },
+          "third-party": {
+            "requests": 0,
+            "bytes": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 165,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 165,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 166,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 166,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 165,
+          "lcpMs": 201,
+          "tbtMs": 0,
+          "cls": 0,
+          "speedIndexMs": 165,
+          "domElements": 37,
+          "byType": {
+            "total": {
+              "requests": 2,
+              "bytes": 7006
+            },
+            "document": {
+              "requests": 1,
+              "bytes": 6658
+            },
+            "other": {
+              "requests": 1,
+              "bytes": 348
+            },
+            "stylesheet": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "image": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "media": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "font": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "script": {
+              "requests": 0,
+              "bytes": 0
+            },
+            "third-party": {
+              "requests": 0,
+              "bytes": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
