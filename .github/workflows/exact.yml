@@ -1,0 +1,105 @@
+# The Exact site (exact/, epic #72). Modeled on expo/exact's own docs.yml: one job builds and tests with no
+# secret, and a second job, only for pushes to epic/exact, uploads the build to the preview Amplify app
+# (infra/exact-preview). Exact's tools are Rust and build from source until Exact publishes prebuilt sets, so
+# rustup, Cargo and the checkout are cached on the pinned commit in exact/exact.json.
+name: exact
+
+on:
+  pull_request:
+    branches: [epic/exact]
+    paths: ['exact/**', '.github/workflows/exact.yml']
+  push:
+    branches: [epic/exact]
+    paths: ['exact/**', '.github/workflows/exact.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: exact-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: exact
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Exact commit
+        id: pin
+        run: echo "commit=$(jq -r .commit exact.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/exact-src
+            ~/.cache/exact
+            ~/.rustup/toolchains
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin
+            ~/.cache/ms-playwright
+            ~/.bun-*
+          key: exact-${{ runner.os }}-${{ steps.pin.outputs.commit }}-v1
+
+      - name: Set up Exact
+        run: EXACT_INSTALL_DEPS=1 scripts/setup.sh
+
+      - name: Test
+        run: ~/.bun-1.4.2/bin/bun exact.mjs test web
+
+      - name: Build
+        run: PATH=~/.bun-1.4.2/bin:$PATH bun run build
+
+      - name: Hosting rules match the build
+        run: ~/.bun-1.4.2/bin/bun scripts/amplify-hosting.mjs --check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-dist
+          path: exact/dist
+          include-hidden-files: true # the sign-in callback lives in .exact/
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/epic/exact' && vars.EXACT_PREVIEW_APP_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+    environment:
+      name: exact-preview
+      url: https://epic-exact.${{ vars.EXACT_PREVIEW_APP_ID }}.amplifyapp.com
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-dist
+          path: dist
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::902034749111:role/verdedulce-exact-preview-deploy
+          aws-region: us-east-1
+
+      - name: Upload to Amplify
+        env:
+          APP: ${{ vars.EXACT_PREVIEW_APP_ID }}
+          BRANCH: epic-exact
+        run: |
+          (cd dist && zip -qr ../site.zip .)
+          read -r job url < <(aws amplify create-deployment --app-id "$APP" --branch-name "$BRANCH" \
+            --query '[jobId, zipUploadUrl]' --output text)
+          curl -fsS -X PUT -H 'Content-Type: application/zip' --upload-file site.zip "$url"
+          aws amplify start-deployment --app-id "$APP" --branch-name "$BRANCH" --job-id "$job" >/dev/null
+          for _ in $(seq 60); do
+            status=$(aws amplify get-job --app-id "$APP" --branch-name "$BRANCH" --job-id "$job" --query job.summary.status --output text)
+            case "$status" in SUCCEED) echo "deployed job $job"; exit 0;; FAILED|CANCELLED) echo "job $job $status"; exit 1;; esac
+            sleep 5
+          done
+          echo "job $job still $status"; exit 1
