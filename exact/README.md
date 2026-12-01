@@ -59,4 +59,4 @@ there and the spike needs no change to `amplify/auth/resource.ts`. #83 registers
   `VerdeDulce` app and `amplify.yml` stay untouched.
 - **Hosting rules:** `scripts/amplify-hosting.mjs` writes `amplify-hosting.json` from `dist/routes.json`. It adds a
   `shell.html` rewrite for each `render=client` route and callback headers, and leaves out any catch-all, so unknown
-  paths stay a real 404. Redeploy the CDK stack when that file changes.
+  paths stay a real 404. The deploy job applies it to Amplify on every push to `epic/exact`.

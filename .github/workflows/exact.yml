@@ -73,10 +73,13 @@ jobs:
     timeout-minutes: 15
     permissions:
       id-token: write
-    environment:
-      name: exact-preview
-      url: https://epic-exact.${{ vars.EXACT_PREVIEW_APP_ID }}.amplifyapp.com
+    # No `environment:` here: it would change the OIDC subject the deploy role trusts (refs/heads/epic/exact).
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: exact/amplify-hosting.json
+          sparse-checkout-cone-mode: false
+
       - uses: actions/download-artifact@v4
         with:
           name: exact-dist
@@ -86,6 +89,16 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::902034749111:role/verdedulce-exact-preview-deploy
           aws-region: us-east-1
+
+      # The rules come from the build's routes (CI checked them), so a new page's rewrite goes live with it.
+      - name: Apply hosting rules
+        env:
+          APP: ${{ vars.EXACT_PREVIEW_APP_ID }}
+        run: |
+          rules=$(jq -c .customRules exact/amplify-hosting.json)
+          headers=$(jq -c '{customHeaders: .customHeaders}' exact/amplify-hosting.json)
+          aws amplify update-app --app-id "$APP" --custom-rules "$rules" --custom-headers "$headers" >/dev/null
+          echo "applied $(jq length <<<"$rules") rules"
 
       - name: Upload to Amplify
         env:
@@ -103,3 +116,6 @@ jobs:
             sleep 5
           done
           echo "job $job still $status"; exit 1
+      - run: echo "https://epic-exact.$APP.amplifyapp.com/es/menu" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          APP: ${{ vars.EXACT_PREVIEW_APP_ID }}
