@@ -1,0 +1,15 @@
+forma app
+
+theme
+  // forma:import design/tokens.css
+  surface = light-dark(#f2f1e4, #0e150e)
+  surface-muted = light-dark(#eae8d8, #17241c)
+  surface-sage = light-dark(#d8e5d6, #1b463c)
+  on-surface = light-dark(#0e150e, #f2f1e4)
+  on-surface-dim = light-dark(#4a5a4a, #b4bfae)
+  accent = light-dark(#0b3e35, #ebfe72)
+  accent-hover = light-dark(#135045, #e6ff55)
+  on-accent = light-dark(#ebfe72, #0b3e35)
+  border-subtle = light-dark(#d5d3c0, #2e3d33)
+  angry = light-dark(#9a3412, #fdba74)
+  // forma:end

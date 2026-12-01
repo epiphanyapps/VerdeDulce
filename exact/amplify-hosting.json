@@ -19,6 +19,11 @@
       "source": "/es/spike-account",
       "target": "/shell.html",
       "status": "200"
+    },
+    {
+      "source": "/es/marca",
+      "target": "/es/marca/index.html",
+      "status": "200"
     }
   ],
   "customHeaders": [
