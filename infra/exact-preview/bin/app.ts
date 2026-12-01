@@ -11,6 +11,9 @@ import { resolve } from 'node:path';
 import { App, CfnOutput, Stack, aws_amplify as amplify, aws_iam as iam } from 'aws-cdk-lib';
 
 const REPO = 'epiphanyapps/VerdeDulce';
+// The repo signs OIDC tokens with GitHub's immutable subject (owner and repo ids), per
+// `gh api repos/epiphanyapps/VerdeDulce/actions/oidc/customization/sub`. Trust both spellings, as quickmenuapp does.
+const IMMUTABLE_REPO = 'epiphanyapps@7298208/VerdeDulce@839962789';
 const BRANCH = 'epic-exact'; // the Amplify branch name (no slash); the Git branch is epic/exact
 
 type Rule = { source: string; target: string; status: string };
@@ -59,7 +62,7 @@ const role = new iam.Role(stack, 'DeployRole', {
   assumedBy: new iam.WebIdentityPrincipal(github.openIdConnectProviderArn, {
     StringEquals: {
       'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-      'token.actions.githubusercontent.com:sub': `repo:${REPO}:ref:refs/heads/epic/exact`,
+      'token.actions.githubusercontent.com:sub': [REPO, IMMUTABLE_REPO].map((r) => `repo:${r}:ref:refs/heads/epic/exact`),
     },
   }),
 });
