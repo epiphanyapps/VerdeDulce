@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "verde-dulce",
+      "dependencies": {
+        "@exact/oauth": "file:.exact/checkout/packages/oauth",
+      },
+    },
+  },
+  "packages": {
+    "@exact/oauth": ["@exact/oauth@file:.exact/checkout/packages/oauth", {}],
+  }
+}

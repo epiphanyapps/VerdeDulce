@@ -1,0 +1,28 @@
+{
+  "customRules": [
+    {
+      "source": "/es/spike-account",
+      "target": "/shell.html",
+      "status": "200"
+    }
+  ],
+  "customHeaders": [
+    {
+      "pattern": "/.exact/auth/callback",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ]
+}

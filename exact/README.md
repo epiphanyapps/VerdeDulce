@@ -45,3 +45,18 @@ hands the URL back to the app; that page works at any path. Cognito already list
 `http://localhost:3000/es/login/` (the live site's login page) as a callback, so the build copies the page
 there and the spike needs no change to `amplify/auth/resource.ts`. #83 registers Exact's own callback,
 `/.exact/auth/callback`, instead; Cognito answers it with `redirect_mismatch` today.
+
+## Setup, CI and the preview (#74)
+
+- **Pin:** `exact.json` names the `expo/exact` commit. `scripts/setup.sh` installs Bun at Exact's version, fetches
+  that commit into `~/.cache/exact-src/`, links `.exact/checkout`, and runs Exact's web setup (Rust builds the tools
+  from source until Exact publishes prebuilt sets; rustup must be installed). To upgrade, change the commit and
+  run setup again.
+- **CI:** `.github/workflows/exact.yml` runs `test web`, the build and `scripts/amplify-hosting.mjs --check` on every
+  PR into `epic/exact`. Pushes to `epic/exact` then upload `dist/` to the preview.
+- **Preview hosting:** a separate, Git-less Amplify app (`infra/exact-preview`, CDK) that GitHub Actions deploys to.
+  We build in Actions, not on Amplify, because Exact's tools are Rust, as Exact's own docs site does. The live
+  `VerdeDulce` app and `amplify.yml` stay untouched.
+- **Hosting rules:** `scripts/amplify-hosting.mjs` writes `amplify-hosting.json` from `dist/routes.json`. It adds a
+  `shell.html` rewrite for each `render=client` route and callback headers, and leaves out any catch-all, so unknown
+  paths stay a real 404. Redeploy the CDK stack when that file changes.
