@@ -7,10 +7,10 @@ name: exact
 on:
   pull_request:
     branches: [epic/exact]
-    paths: ['exact/**', '.github/workflows/exact.yml']
+    paths: ['exact/**', 'web/src/messages/**', '.github/workflows/exact.yml']
   push:
     branches: [epic/exact]
-    paths: ['exact/**', '.github/workflows/exact.yml']
+    paths: ['exact/**', 'web/src/messages/**', '.github/workflows/exact.yml']
   workflow_dispatch:
 
 concurrency:
@@ -49,6 +49,9 @@ jobs:
       - name: Set up Exact
         run: EXACT_INSTALL_DEPS=1 scripts/setup.sh
 
+      - name: Strings match web/src/messages
+        run: ~/.bun-1.4.2/bin/bun scripts/messages.mjs --check
+
       - name: Test
         run: ~/.bun-1.4.2/bin/bun exact.mjs test web
 
@@ -57,6 +60,9 @@ jobs:
 
       - name: Hosting rules match the build
         run: ~/.bun-1.4.2/bin/bun scripts/amplify-hosting.mjs --check
+
+      - name: Every page has its lang and hreflang
+        run: ~/.bun-1.4.2/bin/bun scripts/locale-head.mjs dist --check
 
       - uses: actions/upload-artifact@v4
         with:

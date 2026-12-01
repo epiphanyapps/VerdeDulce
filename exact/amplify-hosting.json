@@ -1,8 +1,58 @@
 {
   "customRules": [
     {
+      "source": "/",
+      "target": "/es",
+      "status": "302"
+    },
+    {
+      "source": "/es/",
+      "target": "/es",
+      "status": "301"
+    },
+    {
+      "source": "/es/menu/",
+      "target": "/es/menu",
+      "status": "301"
+    },
+    {
+      "source": "/es/menu/<slug>/",
+      "target": "/es/menu/<slug>",
+      "status": "301"
+    },
+    {
+      "source": "/es/spike-account/",
+      "target": "/es/spike-account",
+      "status": "301"
+    },
+    {
+      "source": "/es/marca/",
+      "target": "/es/marca",
+      "status": "301"
+    },
+    {
+      "source": "/en/",
+      "target": "/en",
+      "status": "301"
+    },
+    {
+      "source": "/en/menu/",
+      "target": "/en/menu",
+      "status": "301"
+    },
+    {
+      "source": "/en/menu/<slug>/",
+      "target": "/en/menu/<slug>",
+      "status": "301"
+    },
+    {
       "source": "/.exact/auth/callback",
       "target": "/.exact/auth/callback.html",
+      "status": "200"
+    },
+    {
+      "source": "/es",
+      "target": "/es/index.html",
       "status": "200"
     },
     {
@@ -23,6 +73,21 @@
     {
       "source": "/es/marca",
       "target": "/es/marca/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/en",
+      "target": "/en/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/en/menu",
+      "target": "/en/menu/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/en/menu/<slug>",
+      "target": "/en/menu/<slug>/index.html",
       "status": "200"
     }
   ],

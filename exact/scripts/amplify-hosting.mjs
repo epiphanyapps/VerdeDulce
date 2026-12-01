@@ -10,6 +10,9 @@
 // - A page drawn in the browser (render=client) has no file: the host answers it with shell.html, status 200.
 // - A page rendered per request (render=request, render=cached) needs a server; a static host can't serve it, so
 //   this refuses it.
+// - `/` is the language choice; like the live site's rule (`/` → `/es/`), the host sends readers to /es (302).
+// - The live site's URLs end in `/` (Next's trailingSlash), and Exact sends `/x/` to notfound, so each page's old
+//   `/x/` is a 301 to `/x`, listed before the rewrites. They keep indexed links and bookmarks working (#76).
 // - No catch-all: a path no route matches stays a real 404 (as the live app's amplify.yml explains).
 // - /.exact/auth/callback is the web sign-in's return page (docs/contract-for-agents.md, "Web sign-in callback"):
 //   no fallback, no store, no referrer. Amplify redirects a file with no extension to a directory, so the build
@@ -40,10 +43,12 @@ if (!existsSync(resolve(app, `dist${CALLBACK}.html`))) {
   console.error(`amplify-hosting: dist${CALLBACK}.html is missing; build with \`bun run build\`, which copies it`);
   process.exit(1);
 }
+const pages = served.filter((r) => r.pattern !== '/');
 const customRules = [
+  { source: '/', target: '/es', status: '302' },
+  ...pages.map((r) => ({ source: `${amplifyPattern(r.pattern)}/`, target: amplifyPattern(r.pattern), status: '301' })),
   { source: CALLBACK, target: `${CALLBACK}.html`, status: '200' },
-  ...served
-    .filter((r) => r.pattern !== '/')
+  ...pages
     .map((r) => {
       const source = amplifyPattern(r.pattern);
       return { source, target: r.render === 'client' ? '/shell.html' : `${source}/index.html`, status: '200' };
@@ -71,5 +76,5 @@ if (process.argv.includes('--check')) {
   console.log('amplify-hosting: amplify-hosting.json matches the build');
 } else {
   writeFileSync(outFile, text);
-  console.log(`amplify-hosting: wrote amplify-hosting.json (${customRules.length} rewrites)`);
+  console.log(`amplify-hosting: wrote amplify-hosting.json (${customRules.length} rules)`);
 }

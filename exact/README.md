@@ -60,3 +60,34 @@ there and the spike needs no change to `amplify/auth/resource.ts`. #83 registers
 - **Hosting rules:** `scripts/amplify-hosting.mjs` writes `amplify-hosting.json` from `dist/routes.json`. It adds a
   `shell.html` rewrite for each `render=client` route and callback headers, and leaves out any catch-all, so unknown
   paths stay a real 404. The deploy job applies it to Amplify on every push to `epic/exact`.
+
+## Routes and languages (#76)
+
+Every page exists in both languages, at the live site's paths **without the trailing slash**. Exact's router sends
+`/x/` to not-found, so each old `/x/` is a 301 to `/x` (`amplify-hosting.json`, generated from the routes). `/` sends
+readers to `/es` (302), as the live site's rule does. The language comes from the URL. Strings are the live site's
+tables (`scripts/messages.mjs` copies `web/src/messages` and types them in `messages.contract`; CI fails on drift).
+A built page gets its `<html lang>` and hreflang alternates from `scripts/locale-head.mjs`. The root view carries
+`lang`, so the language stays right after a switch without a page load.
+
+Each row's paths come from `find web/src/app -name page.tsx`; ✓ means the page is built here today.
+
+| Live page (`web/src/app/[locale]/…`) | Live URL | Exact URL | Here | Issue |
+|---|---|---|---|---|
+| `page.tsx` (home) | `/es/`, `/en/` | `/es`, `/en` | ✓ | content in #78 |
+| `menu/page.tsx` | `/es/menu/`, `/en/menu/` | `/es/menu`, `/en/menu` | ✓ | grid in #79 |
+| `menu/[slug]/page.tsx` | `/es/menu/<slug>/`, `/en/…` | `/es/menu/<slug>`, `/en/…` | ✓ | #79 |
+| `faq/page.tsx` | `/es/faq/`, `/en/faq/` | `/es/faq`, `/en/faq` | | #80 |
+| `loyalty/page.tsx` | `/es/loyalty/`, `/en/…` | `/es/loyalty`, `/en/…` | | #84 |
+| `gift/page.tsx` | `/es/gift/`, `/en/…` | `/es/gift`, `/en/…` | | **none yet** |
+| `cart/page.tsx` | `/es/cart/`, `/en/…` | `/es/cart`, `/en/…` | | #82 |
+| `login/page.tsx` | `/es/login/`, `/en/…` | `/es/login`, `/en/…` | | #83 (Cognito callback, CONFIRM) |
+| `account/page.tsx` | `/es/account/`, `/en/…` | `/es/account`, `/en/…` | | #84 |
+| `settings/page.tsx` | `/es/settings/`, `/en/…` | `/es/settings`, `/en/…` | | #84 |
+| `admin/page.tsx` | `/es/admin/`, `/en/…` | `/es/admin`, `/en/…` | | #85 |
+| `app/page.tsx` (`/`) | `/` → `/es/` | `/` → `/es` | ✓ | |
+
+Spike and review pages, Spanish only: `/es/spike-account` (goes with #83) and `/es/marca` (the brand sample).
+
+**At cutover (#87):** the live app's `/` → `/es/` rule becomes `/` → `/es`, and `amplify-hosting.json`'s rules
+replace the Next ones. `/es/login/` keeps its trailing slash until #83 moves the Cognito callback.
