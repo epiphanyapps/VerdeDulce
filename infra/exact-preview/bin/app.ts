@@ -5,7 +5,7 @@
 //   cd infra/exact-preview && npm ci && npx cdk diff && npx cdk deploy
 //
 // Hosting rules come from exact/amplify-hosting.json, which exact/scripts/amplify-hosting.mjs writes from the
-// build's routes, so redeploy this stack when that file changes.
+// build's routes. The deploy job applies that file on every push; this stack sets it at creation.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { App, CfnOutput, Stack, aws_amplify as amplify, aws_iam as iam } from 'aws-cdk-lib';
@@ -67,6 +67,11 @@ role.addToPolicy(new iam.PolicyStatement({
   actions: ['amplify:CreateDeployment', 'amplify:StartDeployment', 'amplify:GetJob', 'amplify:ListJobs'],
   resources: [`arn:aws:amplify:${stack.region}:${stack.account}:apps/${site.attrAppId}/branches/${BRANCH}`,
     `arn:aws:amplify:${stack.region}:${stack.account}:apps/${site.attrAppId}/branches/${BRANCH}/*`],
+}));
+// The deploy job applies exact/amplify-hosting.json, so new pages' rewrites ship with them.
+role.addToPolicy(new iam.PolicyStatement({
+  actions: ['amplify:UpdateApp', 'amplify:GetApp'],
+  resources: [`arn:aws:amplify:${stack.region}:${stack.account}:apps/${site.attrAppId}`],
 }));
 
 new CfnOutput(stack, 'AppId', { value: site.attrAppId });
