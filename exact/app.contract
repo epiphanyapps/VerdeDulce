@@ -11,15 +11,16 @@ use OAuthSession, OAuthResult from "@exact/oauth"
 
 // The brand (#75): colours are app.forma's tokens (design/tokens.css), each a light-dark() pair, so the site
 // follows the reader's light or dark setting. Type is the live site's: Poppins for headings, Open Sans for text.
-// Both are SIL OFL, self-hosted (assets/fonts/, latin subset from Fontsource).
+// Both are SIL OFL, self-hosted (assets/fonts/): Fontsource's latin subset, as TTF because Exact v1 refuses WOFF2,
+// without TrueType hinting, and only the weights the site uses, since Exact preloads every declared face on every
+// page (#75 follow-up). Poppins 300/500/600; Open Sans one variable file cut to 400–600. A weight outside these is
+// synthesised by the browser, so add its file here before using it.
 font "Poppins"
   300 = "assets/fonts/poppins-latin-300.ttf"
-  400 = "assets/fonts/poppins-latin-400.ttf"
   500 = "assets/fonts/poppins-latin-500.ttf"
   600 = "assets/fonts/poppins-latin-600.ttf"
-  700 = "assets/fonts/poppins-latin-700.ttf"
 font "Open Sans"
-  300 800 = "assets/fonts/open-sans-latin-variable.ttf"
+  400 600 = "assets/fonts/open-sans-latin-400-600.ttf"
 
 routes nav
   home "/" render=build
