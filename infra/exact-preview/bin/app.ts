@@ -68,7 +68,6 @@ role.addToPolicy(new iam.PolicyStatement({
   resources: [`arn:aws:amplify:${stack.region}:${stack.account}:apps/${site.attrAppId}/branches/${BRANCH}`,
     `arn:aws:amplify:${stack.region}:${stack.account}:apps/${site.attrAppId}/branches/${BRANCH}/*`],
 }));
-branch.addDependency(site);
 
 new CfnOutput(stack, 'AppId', { value: site.attrAppId });
 new CfnOutput(stack, 'Url', { value: `https://${BRANCH}.${site.attrDefaultDomain}` });

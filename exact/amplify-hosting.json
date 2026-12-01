@@ -1,6 +1,21 @@
 {
   "customRules": [
     {
+      "source": "/.exact/auth/callback",
+      "target": "/.exact/auth/callback.html",
+      "status": "200"
+    },
+    {
+      "source": "/es/menu",
+      "target": "/es/menu/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/es/menu/<slug>",
+      "target": "/es/menu/<slug>/index.html",
+      "status": "200"
+    },
+    {
       "source": "/es/spike-account",
       "target": "/shell.html",
       "status": "200"
@@ -8,12 +23,8 @@
   ],
   "customHeaders": [
     {
-      "pattern": "/.exact/auth/callback",
+      "pattern": "/.exact/auth/callback*",
       "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/html; charset=utf-8"
-        },
         {
           "key": "Cache-Control",
           "value": "no-store"
