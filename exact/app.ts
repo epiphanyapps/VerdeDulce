@@ -4,6 +4,8 @@
 import type { Answer, Result, Sources } from './app.contract.d.ts';
 import { oauth } from '@exact/oauth';
 import MENU from './menu.json';
+import ES from './messages/es.json';
+import EN from './messages/en.json';
 
 const ISSUER = 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_TQkv0usr7';
 const DOMAIN = 'https://83fe3ec07cf7c87ef25b.auth.us-east-1.amazoncognito.com';
@@ -35,11 +37,13 @@ type Dish = Result<'loadMenu'>[number];
 type Item = (typeof MENU.items)[number];
 
 const shown = (MENU.items as Item[]).filter((i) => i.available && !i.hidden);
-const toDish = (i: Item): Dish => ({
+type Locale = 'es' | 'en';
+const lang = (l: string): Locale => (l === 'en' ? 'en' : 'es');
+const toDish = (i: Item, l: Locale): Dish => ({
   slug: i.slug,
   category: i.category,
-  name: i.name.es,
-  description: i.description.es,
+  name: i.name[l],
+  description: i.description[l],
   priceCents: i.price,
   photo: i.image ? i.image.replace(/^\/menu\//, '') : '',
   calories: i.nutrition.calories,
@@ -50,8 +54,10 @@ const toDish = (i: Item): Dish => ({
 });
 
 const sources: Sources = {
-  loadMenu: async () => shown.map(toDish),
-  loadCategories: async () => MENU.categories.map((c) => ({ id: c.id, name: c.name.es })),
+  // The URL's locale (/es, /en) picks the language; menu.json carries both.
+  loadMenu: async ([l]) => shown.map((i) => toDish(i, lang(l))),
+  loadCategories: async ([l]) => MENU.categories.map((c) => ({ id: c.id, name: c.name[lang(l)] })),
+  messages: async ([l]) => (lang(l) === 'en' ? EN : ES),
   dishPages: async () => shown.map((i) => i.slug),
   session: async ([wanted], store) => (wanted ? provider.session(store) : OUT),
   signIn: (_a, store) => provider.signIn(store),

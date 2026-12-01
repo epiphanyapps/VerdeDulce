@@ -2,7 +2,7 @@
   "name": "verde-dulce",
   "private": true,
   "scripts": {
-    "build": "bun exact.mjs web-build --out dist && sh tools/spike-callback.sh dist && cp dist/.exact/auth/callback dist/.exact/auth/callback.html",
+    "build": "bun exact.mjs web-build --out dist && sh tools/spike-callback.sh dist && cp dist/.exact/auth/callback dist/.exact/auth/callback.html && bun scripts/locale-head.mjs dist",
     "start": "bun exact.mjs serve dist"
   },
   "dependencies": {

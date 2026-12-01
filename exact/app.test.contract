@@ -33,3 +33,19 @@ test "the brand sample shows every colour pair (#75)"
   expect tree has "swatch-surface"
   expect tree has "swatch-accent"
   expect tree has "swatch-surface-sage"
+
+test "the language switch keeps the dish and changes its language (#76)"
+  at "/es/menu/tazon-de-cosecha"
+  clock data
+  expect text "dish-name" == "Tazón de Cosecha"
+  tap "lang-switch"
+  clock data
+  clock settle
+  expect text "dish-name" == "Harvest Bowl"
+  expect text "lang-switch" == "Español"
+
+test "the English menu is in English (#76)"
+  at "/en/menu"
+  clock data
+  expect text "nav-menu" == "Menu"
+  expect tree has "dish-guacamole-verde"
