@@ -24,6 +24,13 @@ Flags: `--runs N`, `--form mobile|desktop|mobile,desktop`, `--pages menu,dish-ph
   `pages.json` marks a page `comparable` only once the Exact page carries the same UI as the Next one.
   Until then a row is a **baseline, not a verdict**.
 
+## Known differences that aren't design
+
+- **Fonts.** Exact v1 accepts only TTF/OTF, where Next serves WOFF2, and Exact preloads every declared face on every
+  page. `exact/` compensates by declaring only the weights it uses and stripping hinting. On `/es/menu` that's
+  about 50 KB brotli of preloaded fonts, against about 82 KB of WOFF2 on the live Next site (measured 2026-12-01).
+  If a later page adds a weight, it's added for every page, so check this figure after UI issues.
+
 ## When to run it
 
 After each UI issue that changes a measured page, and flip `comparable` in `pages.json` when a page
