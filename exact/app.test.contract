@@ -26,3 +26,10 @@ test "the account page offers sign-in when signed out"
   clock data
   clock settle
   expect tree has "sign-in"
+
+test "the brand sample shows every colour pair (#75)"
+  at "/es/marca"
+  clock settle
+  expect tree has "swatch-surface"
+  expect tree has "swatch-accent"
+  expect tree has "swatch-surface-sage"

@@ -9,11 +9,24 @@
 // The sign-in page is the reader's own, so it renders in the browser (`render=client`).
 use OAuthSession, OAuthResult from "@exact/oauth"
 
+// The brand (#75): colours are app.forma's tokens (design/tokens.css), each a light-dark() pair, so the site
+// follows the reader's light or dark setting. Type is the live site's: Poppins for headings, Open Sans for text.
+// Both are SIL OFL, self-hosted (assets/fonts/, latin subset from Fontsource).
+font "Poppins"
+  300 = "assets/fonts/poppins-latin-300.ttf"
+  400 = "assets/fonts/poppins-latin-400.ttf"
+  500 = "assets/fonts/poppins-latin-500.ttf"
+  600 = "assets/fonts/poppins-latin-600.ttf"
+  700 = "assets/fonts/poppins-latin-700.ttf"
+font "Open Sans"
+  300 800 = "assets/fonts/open-sans-latin-variable.ttf"
+
 routes nav
   home "/" render=build
     menu "/es/menu" render=build
       dish "/es/menu/:slug" render=build pages=dishPages()
     account "/es/spike-account" render=client
+    brand "/es/marca" render=build
   notfound render=build
 
 shape Dish
@@ -35,6 +48,9 @@ shape Category
 
 shape Me
   email: string
+
+style Display
+  font-family="Poppins, ui-sans-serif, system-ui, sans-serif"
 
 style Wrap
   display="flex" flex-direction="column" gap=16 padding=16 max-width="64rem" margin-left="auto" margin-right="auto"
@@ -62,42 +78,43 @@ component App
 
   view
     view navigationKey=`${top(nav).id}` navigate=follow testId="app" width="100%" height="100%"
+      background-color="surface" color="on-surface" accent-color="accent" font-family="Open Sans, ui-sans-serif, system-ui, sans-serif"
       head description="Comida saludable en Ecuador: tazones, ensaladas y bebidas."
       for e in stack(nav) key=e.id
         if e.id == top(nav).id
           column navigationKey=`${e.id}` navigationScroll=`page-${e.name}` position="absolute" inset=0
             display="flex" flex-direction="column"
-            header appearance="none"
+            header appearance="none" border-bottom="1px solid var(--border-subtle)" background-color="surface"
               nav aria-label="Principal"
                 row gap=16 padding=16 align-items="center" flex-wrap="wrap"
-                  link href=path("home") testId="nav-home"
-                    text "Verde Dulce" font-weight=700
-                  link href=path("menu") testId="nav-menu"
-                    text "Menú"
-                  link href=path("account") testId="nav-account"
-                    text "Cuenta"
+                  link href=path("home") testId="nav-home" text-decoration="none"
+                    text "Verde Dulce" class=Display font-weight=600 font-size=18 color="accent"
+                  link href=path("menu") testId="nav-menu" color="on-surface" font-size=14 text-decoration="none"
+                    text "Menú" color="on-surface"
+                  link href=path("account") testId="nav-account" color="on-surface" font-size=14 text-decoration="none"
+                    text "Cuenta" color="on-surface"
             scroll document id=`page-${e.name}` flex=1 min-height=0
               main class=Wrap
                 if e.name == "home"
                   head title="Verde Dulce"
-                  text "Verde Dulce" role="heading" aria-level=1
+                  text "Verde Dulce" role="heading" aria-level=1 class=Display font-size=40 font-weight=300
                   text "Comida saludable y deliciosa."
-                  link href=path("menu") testId="home-menu"
+                  link href=path("menu") testId="home-menu" color="accent" font-weight=600
                     text "Ver el menú"
                 if e.name == "menu"
                   head title="Menú · Verde Dulce" canonical=path("menu")
-                  text "Menú" role="heading" aria-level=1
+                  text "Menú" role="heading" aria-level=1 class=Display font-size=40 font-weight=300
                   for c in categories key=c.id
                     if menu.filter(d => d.category == c.id).length > 0
                       section aria-labelledby=`cat-${c.id}`
-                        text c.name role="heading" aria-level=2 id=`cat-${c.id}`
+                        text c.name role="heading" aria-level=2 id=`cat-${c.id}` class=Display font-size=24 font-weight=500
                         view display="grid" grid-template-columns="repeat(auto-fill, minmax(14rem, 1fr))" gap=16 margin-top=8
                           for d in menu.filter(x => x.category == c.id) key=d.slug
-                            link href=path("dish", d.slug) testId=`dish-${d.slug}`
+                            link href=path("dish", d.slug) testId=`dish-${d.slug}` text-decoration="none"
                               column gap=8
                                 DishPhoto(dish=d)
-                                text d.name font-weight=600
-                                text money(d.priceCents)
+                                text d.name class=Display font-size=20 font-weight=300 color="on-surface"
+                                text money(d.priceCents) font-size=14 font-weight=500 color="on-surface-dim"
                 if e.name == "dish"
                   if nameOf(menu, e.params.slug) == ""
                     head title="No encontrado" status=404
@@ -105,7 +122,7 @@ component App
                   else
                     for d in dishOf(menu, e.params.slug) key=d.slug
                       head title=`${d.name} · Verde Dulce` description=d.description canonical=path("dish", d.slug) image=(d.photo == "" ? "" : `/assets/menu/${d.photo}`)
-                      text d.name role="heading" aria-level=1 testId="dish-name"
+                      text d.name role="heading" aria-level=1 testId="dish-name" class=Display font-size=40 font-weight=300
                       DishPhoto(dish=d)
                       text money(d.priceCents) testId="dish-price"
                       text d.description
@@ -138,6 +155,9 @@ component App
                       text "Iniciar sesión"
                   if problem != ""
                     text problem testId="problem"
+                if e.name == "brand"
+                  head title="Marca · Verde Dulce"
+                  BrandSample()
                 if e.name == "notfound"
                   head title="No encontrado" status=404
                   text "Página no encontrada." role="heading" aria-level=1
@@ -149,5 +169,36 @@ component DishPhoto
     if dish.photo != ""
       image `assets/menu/${dish.photo}` alt=dish.name width="100%" aspect-ratio="4 / 3" object-fit="cover" border-radius=12
     else
-      view aspect-ratio="4 / 3" border-radius=12 background-color="light-dark(#e8eddc, #2a3324)" display="flex" align-items="center" justify-content="center" padding=16 role="img" aria-label=dish.name
+      view aspect-ratio="4 / 3" border-radius=12 background-color="surface-sage" display="flex" align-items="center" justify-content="center" padding=16 role="img" aria-label=dish.name
         text dish.name text-align="center" aria-hidden=true
+
+// The token sample (#75): every colour pair and the type ramp on one page, for comparing with the live site and
+// checking contrast in both schemes. Not linked from the site.
+component Swatch
+  props
+    name: string
+    bg: string
+    fg: string
+  view
+    column background-color=bg color=fg padding=16 border-radius=12 gap=4 border="1px solid var(--border-subtle)" testId=`swatch-${name}`
+      text name font-weight=600
+      text "Texto de ejemplo · Aa"
+
+component BrandSample
+  view
+    column gap=24
+      text "Marca" role="heading" aria-level=1 class=Display font-size=40 font-weight=300
+      text "Colores" role="heading" aria-level=2 class=Display font-size=24 font-weight=500
+      view display="grid" grid-template-columns="repeat(auto-fill, minmax(12rem, 1fr))" gap=12
+        Swatch(name="surface", bg="surface", fg="on-surface")
+        Swatch(name="surface-muted", bg="surface-muted", fg="on-surface")
+        Swatch(name="surface-sage", bg="surface-sage", fg="on-surface")
+        Swatch(name="accent", bg="accent", fg="on-accent")
+        Swatch(name="dim", bg="surface", fg="on-surface-dim")
+        Swatch(name="link", bg="surface", fg="accent")
+      text "Tipografía" role="heading" aria-level=2 class=Display font-size=24 font-weight=500
+      text "Poppins 300 · Comida saludable" class=Display font-size=40 font-weight=300
+      text "Poppins 500 · Tazones y ensaladas" class=Display font-size=24 font-weight=500
+      text "Poppins 600 · Verde Dulce" class=Display font-size=18 font-weight=600
+      text "Open Sans 400 · Col rallada, arroz integral, camote, maní tostado, queso fresco." font-size=16
+      text "Open Sans 600 · $8.25" font-size=14 font-weight=600 color="on-surface-dim"
