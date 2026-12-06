@@ -31,12 +31,14 @@ Then open <http://localhost:3000/es/menu/>, and <http://localhost:3000/es/spike-
 
 | File | What it is |
 |---|---|
-| `app.contract` | Routes, the menu grid, the dish page and the sign-in page |
+| `app.contract` | Routes, the header and footer (#77), the menu grid, the dish page and the sign-in page |
 | `app.ts` | The data module: the menu (from `menu.json`) and `@exact/oauth` against Cognito |
 | `menu.json` | A copy of `web/src/content/menu.json` (#79 decides how the two stay one) |
 | `assets/menu/` | The two menu photos we have (#56) |
 | `tools/spike-callback.sh` | Spike only: serves Exact's sign-in callback page at `/es/login/` (below) |
-| `app.test.contract` | 4 tests: the menu, a dish page, navigation, the signed-out account page |
+| `app.test.contract` | 10 tests: the menu, a dish page, the header on a phone and a wide window, the language switch, the footer, the signed-out account page |
+| `assets/qr/` | The footer's WhatsApp QR codes, one per language, made by `scripts/qr.mjs` (CI checks them against `messages/`) |
+| `scripts/build-info.mjs` | Writes `build-info.json` (git-ignored): the build's year for the footer, since a page made at build can't read the clock |
 
 ## Sign-in without changing Cognito
 

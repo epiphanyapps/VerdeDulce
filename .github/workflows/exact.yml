@@ -52,6 +52,9 @@ jobs:
       - name: Strings match web/src/messages
         run: ~/.bun-1.4.2/bin/bun scripts/messages.mjs --check
 
+      - name: Footer QR codes match the order message
+        run: ~/.bun-1.4.2/bin/bun scripts/qr.mjs --check
+
       - name: Test
         run: ~/.bun-1.4.2/bin/bun exact.mjs test web
 

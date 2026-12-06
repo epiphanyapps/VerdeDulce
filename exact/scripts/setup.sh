@@ -57,4 +57,5 @@ fi
 bun "$checkout/scripts/exact.mjs" setup --platform web
 
 bun install --frozen-lockfile
+bun scripts/build-info.mjs
 echo "setup: ready. Exact $commit at .exact/checkout, Bun $bun_version"
