@@ -6,6 +6,7 @@ import { oauth } from '@exact/oauth';
 import MENU from './menu.json';
 import ES from './messages/es.json';
 import EN from './messages/en.json';
+import BUILD from './build-info.json'; // scripts/build-info.mjs
 
 const ISSUER = 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_TQkv0usr7';
 const DOMAIN = 'https://83fe3ec07cf7c87ef25b.auth.us-east-1.amazoncognito.com';
@@ -59,6 +60,8 @@ const sources: Sources = {
   loadCategories: async ([l]) => MENU.categories.map((c) => ({ id: c.id, name: c.name[lang(l)] })),
   messages: async ([l]) => (lang(l) === 'en' ? EN : ES),
   dishPages: async () => shown.map((i) => i.slug),
+  // The footer's copyright year (#77): the build's, as on the live site.
+  thisYear: async () => ({ year: BUILD.year }),
   session: async ([wanted], store) => (wanted ? provider.session(store) : OUT),
   signIn: (_a, store) => provider.signIn(store),
   signOut: (_a, store) => provider.signOut(store),

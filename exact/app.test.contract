@@ -17,11 +17,26 @@ test "a dish opens from the grid with its price"
   expect text "dish-price" == "$8.25"
 
 test "the header reaches the menu from home"
+  size 1280x800
   tap "nav-menu"
   clock settle
   expect tree has "dish-guacamole-verde"
 
+test "on a phone the header's links are in the menu panel (#77)"
+  at "/es"
+  clock data
+  expect tree missing "mobile-nav"
+  tap "menu-toggle"
+  clock settle
+  expect tree has "mobile-nav"
+  tap "panel-menu"
+  clock data
+  clock settle
+  expect tree has "dish-guacamole-verde"
+  expect tree missing "mobile-nav"
+
 test "the account page offers sign-in when signed out"
+  size 1280x800
   tap "nav-account"
   clock data
   clock settle
@@ -38,14 +53,36 @@ test "the language switch keeps the dish and changes its language (#76)"
   at "/es/menu/tazon-de-cosecha"
   clock data
   expect text "dish-name" == "Tazón de Cosecha"
-  tap "lang-switch"
+  tap "menu-toggle"
+  clock settle
+  tap "panel-lang-switch"
   clock data
   clock settle
   expect text "dish-name" == "Harvest Bowl"
-  expect text "lang-switch" == "Español"
+  tap "menu-toggle"
+  clock settle
+  expect text "panel-lang-switch" == "Español"
+
+test "on a wide window the header switches language in place (#77)"
+  size 1280x800
+  at "/en/menu"
+  clock data
+  tap "lang-switch"
+  clock data
+  clock settle
+  expect text "nav-menu" == "Menú"
+  expect text "lang-switch" == "English"
 
 test "the English menu is in English (#76)"
+  size 1280x800
   at "/en/menu"
   clock data
   expect text "nav-menu" == "Menu"
   expect tree has "dish-guacamole-verde"
+
+test "the footer orders by WhatsApp in the page's language (#77)"
+  at "/en/menu"
+  clock data
+  expect tree has "rights"
+  expect tree has "qr"
+  expect tree has "marquee"

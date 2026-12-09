@@ -59,6 +59,12 @@ shape Category
 shape Me
   email: string
 
+shape Year
+  year: number
+
+shape Viewport
+  prefersReducedMotion: bool
+
 style Display
   font-family="Poppins, ui-sans-serif, system-ui, sans-serif"
 
@@ -73,8 +79,13 @@ fn otherLocale(l: string): string = l == "en" ? "es" : "en"
 fn homePath(l: string): string = l == "en" ? path("enHome") : path("esHome")
 fn menuPath(l: string): string = l == "en" ? path("enMenu") : path("esMenu")
 fn dishPath(l: string, slug: string): string = l == "en" ? path("enDish", slug) : path("esDish", slug)
-// The same page in the other language: a dish keeps its dish, the menu its menu, anything else goes home.
-fn switchPath(route: string, slug: string): string = kindOf(route) == "Dish" ? dishPath(otherLocale(localeOf(route)), slug) : (kindOf(route) == "Menu" ? menuPath(otherLocale(localeOf(route))) : homePath(otherLocale(localeOf(route))))
+// This page in language `l`: a dish keeps its dish, the menu its menu, anything else goes home.
+fn pageIn(route: string, slug: string, l: string): string = kindOf(route) == "Dish" ? dishPath(l, slug) : (kindOf(route) == "Menu" ? menuPath(l) : homePath(l))
+fn switchPath(route: string, slug: string): string = pageIn(route, slug, otherLocale(localeOf(route)))
+// Pages later issues build (#80 FAQ, #82 cart, #84 loyalty, #96 gift); until then these links reach not-found.
+fn later(l: string, page: string): string = `/${l}/${page}`
+// Every order button: WhatsApp with the language's message (web/src/lib/config.ts whatsappOrderUrl).
+fn orderUrl(message: string): string = `https://wa.me/593963021783?text=${encodeURIComponent(message)}`
 // A string's `{name}` placeholder, filled.
 fn fill(text: string, name: string, value: string): string = text.replaceAll(`{${name}}`, value)
 fn dishOf(ds: Dish[], slug: string): Dish[] = ds.filter(d => d.slug == slug)
@@ -85,6 +96,7 @@ component App
   resource m = messages(locale) as shape Messages
   resource menu = loadMenu(locale) as shape Dish[] else empty()
   resource categories = loadCategories(locale) as shape Category[] else empty()
+  resource year = thisYear() as shape Year
   // Asked only on the account page: preparing a sign-in draws randomness, which a page made at build must not.
   resource session = session(top(nav).name == "account") as shape OAuthSession
   resource me = me(session.signedIn) as shape Me else empty(email="")
@@ -107,19 +119,9 @@ component App
         if e.id == top(nav).id
           column navigationKey=`${e.id}` navigationScroll=`page-${e.name}` position="absolute" inset=0
             display="flex" flex-direction="column"
-            header appearance="none" border-bottom="1px solid var(--border-subtle)" background-color="surface"
-              nav aria-label=m.nav.menu
-                row gap=16 padding=16 align-items="center" flex-wrap="wrap"
-                  link href=homePath(locale) testId="nav-home" text-decoration="none"
-                    text m.nav.brand class=Display font-weight=600 font-size=18 color="accent"
-                  link href=menuPath(locale) testId="nav-menu" color="on-surface" font-size=14 text-decoration="none"
-                    text m.nav.menu color="on-surface"
-                  link href=path("account") testId="nav-account" color="on-surface" font-size=14 text-decoration="none"
-                    text m.nav.account color="on-surface"
-                  link href=switchPath(e.name, (kindOf(e.name) == "Dish" ? e.params.slug : "")) testId="lang-switch" font-size=14 margin-left="auto" color="on-surface"
-                    text (locale == "en" ? m.language.es : m.language.en) color="on-surface" lang=otherLocale(locale)
-            scroll document id=`page-${e.name}` flex=1 min-height=0
-              main class=Wrap
+            SiteHeader(m=m, locale=locale, route=e.name, slug=(kindOf(e.name) == "Dish" ? e.params.slug : ""))
+            scroll document id=`page-${e.name}` flex=1 min-height=0 display="flex" flex-direction="column"
+              main class=Wrap id="main" tabindex=-1 outline="none" flex-grow=1 box-sizing="border-box" width="100%"
                 if e.name == "root"
                   head title=m.metadata.home.title canonical=path("esHome")
                   text m.nav.brand role="heading" aria-level=1 class=Display font-size=40 font-weight=300
@@ -197,6 +199,7 @@ component App
                   text m.notFound.description
                   link href=homePath(locale) color="accent" font-weight=600
                     text m.notFound.backHome
+              SiteFooter(m=m, locale=locale, year=year.year)
 
 component DishPhoto
   props
@@ -238,3 +241,249 @@ component BrandSample
       text "Poppins 600 · Verde Dulce" class=Display font-size=18 font-weight=600
       text "Open Sans 400 · Col rallada, arroz integral, camote, maní tostado, queso fresco." font-size=16
       text "Open Sans 600 · $8.25" font-size=14 font-weight=600 color="on-surface-dim"
+
+// The header and footer (#77), ported from web/src/components/SiteHeader.tsx, LanguageSwitcher.tsx, CartLink.tsx,
+// CTALink.tsx, SiteFooter.tsx and Marquee.tsx. Breakpoints are the live site's Tailwind ones (sm 640, md 768,
+// lg 1024) as CSS @media rows, so a page made at build is right at every width before any script runs. Every link
+// and button is at least 44 px tall (Apple's touch target), which the live site's 20 px text links aren't.
+style NavLink
+  display="flex" align-items="center" min-height=44 font-size=14 text-decoration="none" color="on-surface-dim"
+  :hover
+    color="accent"
+
+style OrderButton
+  display="flex" align-items="center" justify-content="center" gap=8 min-height=44 padding-left=16 padding-right=16
+  border-radius=12 border="1px solid var(--accent)" background-color="accent" color="on-accent" text-decoration="none"
+  font-family="Poppins, ui-sans-serif, system-ui, sans-serif" font-size=14 font-weight=600
+  :hover
+    background-color="surface"
+    color="accent"
+
+style Bar
+  display="flex" align-items="center" gap=16 height=64 max-width="80rem" margin-left="auto" margin-right="auto"
+  padding-left=16 padding-right=16
+  @media (min-width: 640px)
+    padding-left=24
+    padding-right=24
+  @media (min-width: 1024px)
+    padding-left=32
+    padding-right=32
+
+style WideOnly
+  display="none"
+  @media (min-width: 640px)
+    display="flex"
+
+style DesktopOnly
+  display="none"
+  @media (min-width: 768px)
+    display="flex"
+
+style MobileOnly
+  display="flex"
+  @media (min-width: 768px)
+    display="none"
+
+style FooterHeading
+  font-family="Poppins, ui-sans-serif, system-ui, sans-serif" font-size=14 font-weight=600 text-transform="uppercase"
+  letter-spacing="0.14em"
+
+style FooterGrid
+  display="grid" grid-template-columns="1fr" gap=40 max-width="80rem" margin-left="auto" margin-right="auto"
+  padding-left=16 padding-right=16 padding-bottom=48
+  @media (min-width: 640px)
+    grid-template-columns="1fr 1fr"
+    padding-left=24
+    padding-right=24
+  @media (min-width: 1024px)
+    grid-template-columns="1fr 1fr 1fr"
+    padding-left=32
+    padding-right=32
+
+style QrCell
+  @media (min-width: 640px)
+    grid-column="span 2"
+  @media (min-width: 1024px)
+    grid-column="span 1"
+    margin-left="auto"
+
+keyframes marquee
+  to translate="-50% 0px"
+
+component Arrow
+  view
+    svg viewBox="0 0 24 24" width=20 height=20 fill="none" stroke="currentColor" stroke-width=2 stroke-linecap="round" stroke-linejoin="round" aria-hidden=true
+      path d="M5 12h14M13 6l6 6-6 6"
+
+// "Español / English": the current language underlined, the other one the switch.
+component LanguageSwitch
+  props
+    m: Messages
+    locale: string
+    route: string
+    slug: string
+    testId: string
+  view
+    nav aria-label=m.language.label
+      row gap=4 align-items="center"
+        for l in ["es", "en"] key=l
+          if l == "en"
+            text "/" color="on-surface-dim" aria-hidden=true
+          if l == locale
+            link href=pageIn(route, slug, l) lang=l aria-current="true" class=NavLink color="accent" font-weight=600 text-decoration="underline"
+              text (l == "en" ? m.language.en : m.language.es)
+          else
+            link href=pageIn(route, slug, l) lang=l class=NavLink testId=testId
+              text (l == "en" ? m.language.en : m.language.es)
+
+component SiteHeader
+  props
+    m: Messages
+    locale: string
+    route: string
+    slug: string
+  state open = false
+  state skipShown = false
+  action toggle
+    open = not open
+  action skip
+    focus("main")
+  action showSkip
+    skipShown = true
+  action hideSkip
+    skipShown = false
+  action closeOnEscape(k: string, e: KeyboardEvent)
+    if e.key == "Escape"
+      open = false
+  view
+    header appearance="none" border-bottom="1px solid var(--border-subtle)" background-color="surface" keycapture=closeOnEscape
+      // Skip to content: off-screen until a keyboard reaches it, as the live site's sr-only link. A link to "#main"
+      // resolves against the site's root in Exact, so it's a button that moves the focus.
+      button press=skip focus=showSkip blur=hideSkip testId="skip" appearance="none" position="absolute" left=16 top=(skipShown ? 8 : -80) z-index=60
+        min-height=44 padding-left=16 padding-right=16 border-radius=8 background-color="accent" color="on-accent" font-weight=600
+        text m.nav.skipToContent
+      view class=Bar
+        link href=homePath(locale) testId="nav-home" text-decoration="none" display="flex" align-items="center" min-height=44
+          text m.nav.brand class=Display font-weight=600 font-size=18 color="accent"
+        nav aria-label=m.nav.menu class=DesktopOnly
+          row gap=24 align-items="center"
+            NavItem(href=menuPath(locale), label=m.nav.menu, current=(kindOf(route) == "Menu" or kindOf(route) == "Dish"), testId="nav-menu")
+            NavItem(href=later(locale, "loyalty"), label=m.nav.loyalty, current=false, testId="nav-loyalty")
+            NavItem(href=later(locale, "gift"), label=m.nav.gift, current=false, testId="nav-gift")
+            NavItem(href=later(locale, "faq"), label=m.nav.faq, current=false, testId="nav-faq")
+        row gap=12 align-items="center" margin-left="auto"
+          view class=WideOnly
+            LanguageSwitch(m=m, locale=locale, route=route, slug=slug, testId="lang-switch")
+          link href=later(locale, "cart") class=NavLink gap=6 aria-label=m.nav.cart testId="nav-cart" min-width=44 justify-content="center"
+            svg viewBox="0 0 24 24" width=20 height=20 fill="none" stroke="currentColor" stroke-width=1.75 stroke-linecap="round" stroke-linejoin="round" aria-hidden=true
+              path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6ZM3 6h18M16 10a4 4 0 0 1-8 0"
+            text m.nav.cart class=WideOnly aria-hidden=true
+          link href=path("account") class=NavLink testId="nav-account"
+            @media (max-width: 639px)
+              display="none"
+            text m.nav.account
+          link href=orderUrl(m.menu.orderMessage) target="_blank" rel="noopener noreferrer" class=OrderButton testId="order-header"
+            @media (max-width: 639px)
+              display="none"
+            text m.home.orderNow
+            Arrow()
+          button press=toggle aria-expanded=open aria-controls="mobile-nav" aria-label=(open ? m.nav.closeMenu : m.nav.openMenu) testId="menu-toggle"
+            class=MobileOnly appearance="none" align-items="center" justify-content="center" width=44 height=44 margin-right=-8 border-radius=8 color="accent" background-color="surface"
+            svg viewBox="0 0 24 24" width=24 height=24 fill="none" stroke="currentColor" stroke-width=2 stroke-linecap="round" aria-hidden=true
+              path d=(open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16")
+      if open
+        nav id="mobile-nav" aria-label=m.nav.menu class=MobileOnly testId="mobile-nav" flex-direction="column" border-top="1px solid var(--border-subtle)" padding-left=16 padding-right=16 padding-bottom=16
+          column
+            PanelItem(href=menuPath(locale), label=m.nav.menu, testId="panel-menu", current=(kindOf(route) == "Menu" or kindOf(route) == "Dish"))
+            PanelItem(href=later(locale, "loyalty"), label=m.nav.loyalty, testId="panel-loyalty", current=false)
+            PanelItem(href=later(locale, "gift"), label=m.nav.gift, testId="panel-gift", current=false)
+            PanelItem(href=later(locale, "faq"), label=m.nav.faq, testId="panel-faq", current=false)
+            PanelItem(href=path("account"), label=m.nav.account, testId="panel-account", current=false)
+          row justify-content="space-between" align-items="center" gap=16 padding-top=12
+            LanguageSwitch(m=m, locale=locale, route=route, slug=slug, testId="panel-lang-switch")
+            link href=orderUrl(m.menu.orderMessage) target="_blank" rel="noopener noreferrer" class=OrderButton
+              text m.home.orderNow
+              Arrow()
+
+component NavItem
+  props
+    href: string
+    label: string
+    current: bool
+    testId: string
+  view
+    if current
+      link href=href aria-current="page" class=NavLink testId=testId color="accent" font-weight=600 text-decoration="underline"
+        text label
+    else
+      link href=href class=NavLink testId=testId
+        text label
+
+component PanelItem
+  props
+    href: string
+    label: string
+    testId: string
+    current: bool
+  view
+    link href=href aria-current=(current ? "page" : "false") testId=testId display="flex" align-items="center" min-height=48 border-bottom="1px solid var(--border-subtle)"
+      text-decoration="none" color="on-surface" class=Display font-size=18 font-weight=(current ? 600 : 300)
+      text label
+
+component SiteFooter
+  props
+    m: Messages
+    locale: string
+    year: number
+  resource viewport = exactViewport() as shape Viewport
+  state paused = false
+  action hold(on: bool)
+    paused = on
+  action focusIn
+    paused = true
+  action focusOut
+    paused = false
+  view
+    footer margin-top=96 background-color="surface-sage" color="on-surface"
+      link href=orderUrl(m.menu.orderMessage) target="_blank" rel="noopener noreferrer" testId="marquee" display="block" overflow="hidden" padding-top=24 padding-bottom=24
+        color="on-surface" text-decoration="none" hover=hold focus=focusIn blur=focusOut
+        row width="max-content"
+          animation-name=(viewport.prefersReducedMotion ? "none" : "marquee") animation-duration="32s" animation-timing-function="linear" animation-iteration-count="infinite" animation-play-state=(paused ? "paused" : "running")
+          text m.footer.marquee class=Display font-size=32 font-weight=300 padding-right=48 white-space="nowrap"
+          text m.footer.marquee class=Display font-size=32 font-weight=300 padding-right=48 white-space="nowrap" aria-hidden=true
+      view class=FooterGrid
+        // A group under its heading, not a second navigation landmark named like the header's (axe landmark-unique).
+        column role="group" aria-labelledby="footer-menu"
+          text m.nav.menu role="heading" aria-level=2 id="footer-menu" class=FooterHeading
+          column margin-top=8
+            FooterLink(href=menuPath(locale), label=m.nav.menu)
+            FooterLink(href=later(locale, "loyalty"), label=m.nav.loyalty)
+            FooterLink(href=later(locale, "gift"), label=m.nav.gift)
+            FooterLink(href=later(locale, "faq"), label=m.nav.faq)
+            FooterLink(href=path("account"), label=m.nav.account)
+        column
+          text m.footer.social role="heading" aria-level=2 class=FooterHeading
+          column margin-top=8
+            FooterLink(href="https://www.instagram.com/verdedulce_", label=m.footer.instagram)
+            FooterLink(href="https://www.facebook.com/profile.php?id=61564202236840", label=m.footer.facebook)
+          text m.footer.hours font-size=14 margin-top=16
+          text m.footer.delivery font-size=14
+        view class=QrCell
+          link href=orderUrl(m.menu.orderMessage) target="_blank" rel="noopener noreferrer" testId="qr" display="flex" flex-direction="column" gap=8 width=128 color="on-surface" text-decoration="none"
+            image `assets/qr/order-${locale}.svg` alt="" width=128 height=128 border-radius=8
+            text m.footer.scanToOrder font-size=12
+      view border-top="1px solid var(--border-subtle)"
+        view class=Bar
+          text fill(m.footer.rights, "year", `${year}`) testId="rights" font-size=12 color="on-surface-dim"
+
+// 44 px rows where a finger is likely; on a wide window 32 px, which keeps the live site's tighter list and still
+// passes WCAG 2.2's 24 px target size.
+component FooterLink
+  props
+    href: string
+    label: string
+  view
+    link href=href class=NavLink font-size=14 color="on-surface"
+      @media (min-width: 1024px)
+        min-height=32
+      text label

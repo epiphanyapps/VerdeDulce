@@ -8,3 +8,4 @@
 /.env.local
 /dist.gen/
 /dist.lock
+build-info.json
