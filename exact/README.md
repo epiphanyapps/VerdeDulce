@@ -38,6 +38,7 @@ Then open <http://localhost:3000/es/menu/>, and <http://localhost:3000/es/spike-
 | `tools/spike-callback.sh` | Spike only: serves Exact's sign-in callback page at `/es/login/` (below) |
 | `app.test.contract` | 10 tests: the menu, a dish page, the header on a phone and a wide window, the language switch, the footer, the signed-out account page |
 | `assets/qr/` | The footer's WhatsApp QR codes, one per language, made by `scripts/qr.mjs` (CI checks them against `messages/`) |
+| `scripts/reduced-motion.mjs` | Adds a `prefers-reduced-motion` rule to built pages so the marquee never starts for readers who turned motion off (Exact's `@media` takes widths only) |
 | `scripts/build-info.mjs` | Writes `build-info.json` (git-ignored): the build's year for the footer, since a page made at build can't read the clock |
 
 ## Sign-in without changing Cognito

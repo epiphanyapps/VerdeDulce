@@ -67,6 +67,9 @@ jobs:
       - name: Every page has its lang and hreflang
         run: ~/.bun-1.4.2/bin/bun scripts/locale-head.mjs dist --check
 
+      - name: The marquee stops for readers who asked for less motion
+        run: ~/.bun-1.4.2/bin/bun scripts/reduced-motion.mjs dist --check
+
       - uses: actions/upload-artifact@v4
         with:
           name: exact-dist
